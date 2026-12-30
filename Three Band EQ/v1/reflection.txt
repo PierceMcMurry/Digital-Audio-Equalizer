@@ -1,0 +1,5 @@
+The Good: successfully made a function that splits audio into its constituent frequency bands, modifies those bands, and recombines the signal
+
+The Bad: response analysis shows that the two filters used to split the frequency bands do not behave similarly on a logarithmic scale
+
+Way Forward: Refactor the code to use the Butterworth filter (MATLAB butter() function) which is a different filter function that produces more consistent results on the log scale
