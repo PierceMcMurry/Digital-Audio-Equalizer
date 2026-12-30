@@ -22,11 +22,19 @@ mids = everythingExceptTreble - bass;
 bass = bass * bassGain %[output:74abcb7f]
 mids = mids * midsGain %[output:4bb1bb7b]
 treble = treble * trebleGain %[output:0b1ec360]
-%[text] Put the frequency bands back together to reconstruct the adjusted sound.
+%[text] Put the frequency bands back together to reconstruct the adjusted sound. Also measure RMS deviation from the original signal.
 %%
 reconstructed = bass + mids + treble; %[output:53a02278]
 rmsDeviation = sqrt(mean((max(abs(samples(:) - reconstructed(:)))^2)))
-sound(reconstructed, sampFreq);
+%[text] Implement clipping protection, scaling the waveform down until its amplitude is similar to that of the original signal.
+%%
+peak = max(abs(reconstructed(:)));
+if peak > 1
+    reconstructed = reconstructed / peak;
+end
+%[text] Now play the modified sound!
+%%
+sound(reconstructed, sampFreq)
 
 %[appendix]{"version":"1.0"}
 %---
