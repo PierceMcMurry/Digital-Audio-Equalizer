@@ -1,0 +1,8 @@
+The Good: using butter() instead of lowpass() fixed the asymmetric 
+frequency response seen in v1. This will result in better treble quality
+
+The Bad: because using butter() necessitated the use of filtfilt(), a
+noncausal function, v2 is not compatible with real time operation
+
+Way Forward: use filter() instead of filtfilt(). This will require 
+correcting for phase shifts induced by the filter butter() made
